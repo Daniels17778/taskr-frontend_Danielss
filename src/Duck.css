@@ -1,0 +1,40 @@
+/* Duck.css */
+
+.duck-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 0;
+}
+
+.duck-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duck-svg {
+  filter: drop-shadow(0 6px 18px rgba(247, 201, 72, 0.25));
+  animation: duckFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes duckFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-7px) rotate(1.2deg); }
+}
+
+.duck-water {
+  width: 90px;
+  height: 10px;
+  background: radial-gradient(ellipse, rgba(87, 255, 212, 0.15) 0%, transparent 75%);
+  border-radius: 50%;
+  margin-top: -10px;
+  animation: waterPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes waterPulse {
+  0%, 100% { transform: scaleX(1);    opacity: 0.5; }
+  50%       { transform: scaleX(1.18); opacity: 0.9; }
+}

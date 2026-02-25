@@ -1,0 +1,194 @@
+/* Ranking.css */
+
+.ranking-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.ranking-header {
+  margin-bottom: 20px;
+}
+
+.ranking-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.ranking-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Loading */
+.ranking-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 20px 0;
+}
+
+.loading-duck {
+  font-size: 1.4rem;
+  animation: duckWobble 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes duckWobble {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(8deg); }
+}
+
+.ranking-error {
+  color: var(--danger);
+  font-size: 0.83rem;
+  padding: 12px;
+  background: rgba(255,95,109,0.07);
+  border-radius: 10px;
+  border: 1px solid rgba(255,95,109,0.2);
+}
+
+.ranking-vacio {
+  text-align: center;
+  color: #2a2a40;
+  font-size: 0.88rem;
+  padding: 30px 0;
+  border: 1px dashed #1a1a2e;
+  border-radius: var(--radius);
+}
+
+/* Table */
+.ranking-table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ranking-table thead tr {
+  background: #0e0e18;
+  border-bottom: 1px solid var(--border);
+}
+
+.ranking-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ranking-row {
+  border-bottom: 1px solid #14141e;
+  transition: background 0.15s;
+}
+
+.ranking-row:last-child { border-bottom: none; }
+.ranking-row:hover      { background: #0f0f1a; }
+
+.ranking-row.es-tuyo       { background: rgba(232,255,87,0.03); }
+.ranking-row.es-tuyo:hover { background: rgba(232,255,87,0.06); }
+
+.ranking-table td {
+  padding: 13px 16px;
+  vertical-align: middle;
+}
+
+/* Columnas */
+.col-pos  { width: 48px; }
+.medalla  { font-size: 1.2rem; }
+.pos-num  { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+/* Avatar */
+.ranking-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  display: block;
+}
+
+.ranking-avatar-fallback {
+  border-radius: 50%;
+  background: rgba(232,255,87,0.1);
+  border: 1.5px solid rgba(232,255,87,0.2);
+  color: var(--accent);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.btn-usuario-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.btn-usuario-link:hover { color: var(--accent); }
+
+.tuyo-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(232,255,87,0.15);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(232,255,87,0.25);
+}
+
+.nombre-pato-tag {
+  font-size: 0.8rem;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.sin-nombre { color: #2a2a40; font-size: 0.85rem; }
+
+.col-cumplidas { text-align: center; }
+
+.cumplidas-num {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.col-puntos { text-align: right; }
+
+.puntos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(232,255,87,0.08);
+  color: var(--accent);
+  border: 1px solid rgba(232,255,87,0.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -1,38 +1,261 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Sora', sans-serif;
+  background: #0f0f13;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* HEADER */
+.header {
+  margin-bottom: 36px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.header p {
+  font-size: 0.85rem;
+  color: #555566;
+  margin-top: 6px;
+  font-weight: 300;
+}
+
+.accent {
+  color: #7c6aff;
+}
+
+/* INPUT AREA */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.input-area input {
+  flex: 1;
+  background: #1a1a24;
+  border: 1px solid #2a2a38;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  font-family: 'Sora', sans-serif;
+  color: #e0e0f0;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-area input::placeholder {
+  color: #44445a;
+}
+
+.input-area input:focus {
+  border-color: #7c6aff;
+  box-shadow: 0 0 0 3px rgba(124, 106, 255, 0.12);
+}
+
+.btn-agregar {
+  background: #7c6aff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-agregar:hover {
+  background: #6b58ee;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-agregar:active {
+  transform: scale(0.95);
+}
+
+/* LISTA */
+.lista-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #44445a;
+  margin-bottom: 14px;
+}
+
+.lista-vacia {
+  text-align: center;
+  color: #33334a;
+  font-size: 0.85rem;
+  padding: 40px 0;
+  border: 1px dashed #22223a;
+  border-radius: 14px;
+}
+
+/* TAREA */
+.tarea {
+  background: #1a1a24;
+  border: 1px solid #22223a;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s, transform 0.15s;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tarea:hover {
+  border-color: #2e2e44;
+  transform: translateX(2px);
+}
+
+.tarea-texto {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #c8c8e0;
+  line-height: 1.4;
+}
+
+/* EDICION */
+.tarea-edicion {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tarea-edicion input {
+  flex: 1;
+  background: #0f0f18;
+  border: 1px solid #7c6aff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-family: 'Sora', sans-serif;
+  color: #e0e0f0;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 106, 255, 0.1);
+}
+
+/* BOTONES */
+.acciones {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  background: #22223a;
+  border: none;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+  color: #888;
+}
+
+.btn-icon:hover {
+  background: #2e2e4a;
+  color: #fff;
+}
+
+.btn-icon:active {
+  transform: scale(0.9);
+}
+
+.btn-icon.guardar {
+  background: rgba(124, 106, 255, 0.15);
+  color: #7c6aff;
+}
+
+.btn-icon.guardar:hover {
+  background: rgba(124, 106, 255, 0.3);
+}
+
+.btn-icon.eliminar:hover {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff6060;
+}
+
+/* CONTADOR */
+.contador {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 0.75rem;
+  color: #33334a;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #0b0b10;
+  --surface:   #13131c;
+  --border:    #1e1e2e;
+  --accent:    #e8ff57;
+  --accent2:   #57ffd4;
+  --text:      #e4e4f0;
+  --muted:     #44445a;
+  --danger:    #ff5f6d;
+  --radius:    14px;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Auth wrapper centra la card en pantalla */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(232,255,87,0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(87,255,212,0.04) 0%, transparent 70%),
+    var(--bg);
 }
